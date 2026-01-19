@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Devishi 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #FFD84D;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    /* BACKGROUND LOVE TEXT */
+    .background-text {
+      position: absolute;
+      width: 220%;
+      height: 220%;
+      top: -60%;
+      left: -60%;
+      font-size: 38px;
+      opacity: 0.35;
+      transform: rotate(-20deg);
+      pointer-events: none;
+      line-height: 70px;
+      color: white;
+      z-index: 1;
+      font-weight: 600;
+    }
+
+    /* FLOATING HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-110vh);
+      }
+    }
+
+    /* CARD */
+    .container {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 35px;
+      text-align: center;
+      z-index: 5;
+      width: 90%;
+      max-width: 380px;
+      box-shadow:
+        0 0 25px rgba(255,255,255,0.6),
+        0 25px 50px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s ease;
+    }
+
+    .yes {
+      background: white;
+      color: #ff4f81;
+      font-weight: bold;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .emoji {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    /* Falling roses */
+    .rose {
+      position: fixed;
+      top: -40px;
+      font-size: 32px;
+      animation: fall linear forwards;
+      z-index: 3;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* FOOTER MESSAGE */
+    .footer {
+      position: fixed;
+      bottom: 15px;
+      font-size: 14px;
+      opacity: 0.8;
+      z-index: 6;
+    }
+
+    iframe {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <iframe 
+    src="https://www.youtube.com/embed/6t1vaF50Ks0?autoplay=1&loop=1&playlist=6t1vaF50Ks0"
+    allow="autoplay">
+  </iframe>
+
+  <!-- BACKGROUND TEXT -->
+  <div class="background-text">
+    I love you ❤️ I love you ❤️ I love you ❤️ I love you ❤️
+    I love you ❤️ I love you ❤️ I love you ❤️ I love you ❤️
+    I love you ❤️ I love you ❤️ I love you ❤️ I love you ❤️
+    I love you ❤️ I love you ❤️ I love you ❤️ I love you ❤️
+  </div>
+
+  <!-- CARD -->
+  <div class="container" id="card">
+    <h1>my wittle cutie pie<br>Devishi 🥺❤️</h1>
+    <button class="yes" onclick="goToQuestion()">my wittle cutie pie Arjun 💕</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">Forever yours, Arjun ❤️</div>
+
+  <script>
+    /* FLOATING HEARTS INIT */
+    for (let i = 0; i < 25; i++) {
+      createHeart();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+        createHeart();
+      }, 12000);
+    }
+
+    function goToQuestion() {
+      document.getElementById("card").innerHTML = `
+        <h1>Devishi 💕<br>Will you be my Valentine,<br>my love?</h1>
+        <button class="yes" onclick="yesClicked()">YES 💖</button>
+        <button class="no" onclick="noClicked()">NO 🙄</button>
+      `;
+    }
+
+    function yesClicked() {
+      document.getElementById("card").innerHTML = `
+        <div class="emoji">🥰</div>
+        <h1>CONGRATULATIONS DEVISHI 💐</h1>
+        <p>You are officially<br><strong>the best Valentine everrr</strong> 💖</p>
+      `;
+      startRoses();
+    }
+
+    function noClicked() {
+      document.getElementById("card").innerHTML = `
+        <div class="emoji">😠</div>
+        <h1>Heyyy 😤</h1>
+        <p>That’s not the right answer.</p>
+        <button class="yes" onclick="goToQuestion()">TRY AGAIN 😳</button>
+      `;
+    }
+
+    function startRoses() {
+      for (let i = 0; i < 50; i++) {
+        setTimeout(createRose, i * 120);
+      }
+    }
+
+    function createRose() {
+      const rose = document.createElement("div");
+      rose.className = "rose";
+      rose.innerHTML = "🌹";
+      rose.style.left = Math.random() * 100 + "vw";
+      rose.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(rose);
+
+      setTimeout(() => {
+        rose.remove();
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>
